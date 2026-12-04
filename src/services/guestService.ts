@@ -72,45 +72,133 @@ export const INITIAL_AGNI_GUESTS: string[] = [
   "Shilvi", "Mentari sekar", "Mbak Pipip", "Fatim", "Budhe ndut sekeluarga"
 ];
 
+// Pre-seeded 212 guests for Audi & Ovyola
+export const INITIAL_AUDI_OVYOLA_GUESTS: string[] = [
+  "letting 51 Jatim", "Leting 51 MAGETAN", "Tim 6 Polwan Polrestabes Surabaya", "TRC POLDA JATIM",
+  "TIM BELA DIRI POLRI POLRESTABES SURABAYA", "Briptu Dony Kurniawan", "Briptu Audy rizky", "AdhityaCH",
+  "Mas revan", "Friska alya", "Fera salma", "53 sekar",
+  "53 anjely", "51 bripda keren oktriawan", "Briptu Dona", "Briptu daniel",
+  "Briptu aravat", "Briptu edo", "Kholidin 51", "Sangga",
+  "Briptu seno", "Magda", "Yona", "53 vrandy",
+  "50 jaza", "Bharatu yoga nur yahya", "51 satriyo", "54 azizi",
+  "48 gusti wira", "51 gala", "Briptu Adika Candra", "Briptu Prasetya",
+  "Briptu Renzie", "Briptu Agazhi", "51 Rafif", "51 Naufal",
+  "Rista Distria", "50 ahmad april", "Zulfa fauzia", "Gita",
+  "Bela bonita", "Valen molen cantik", "Clarista mbondot", "Elza",
+  "Briptu dwika tim CC", "Briptu Rio", "Briptu satria dianda", "Fara",
+  "54 fahmi", "Briptu Bagus budi", "Briptu M Ulpi", "56 Nadiloooo",
+  "Brigadir Tifany", "Dany lucky", "Om keceng", "Sevi",
+  "Briptu anasrd", "50 indrasyah", "50 rozak fanani", "Wirda comel",
+  "Nabila pupus", "Alila", "Susilawati", "Dita",
+  "Bu laila", "Diana mipa 6", "Cika", "Jania 51",
+  "Giri", "Rojul", "Novi dhevita s", "Eka ansori mgt",
+  "Jodi", "Briptu Shindy", "51 briptuToha", "Briptu Sania Rahmawati",
+  "51 Rifqi", "Regi", "Bripda Enggar", "Galih suko",
+  "Jepi", "Katrido", "Pandu", "Alice",
+  "Lintang", "Maga", "Veza", "Zulfikar",
+  "Adam", "Alfa", "Ari", "Arief",
+  "Manggala", "Teguh", "Bella", "Yoga",
+  "Mukafi", "Arakaf 45", "Runggu", "Adi 45",
+  "Mas adi klakah", "Adi smp", "Adinda", "Agitha",
+  "Agus", "Ajeng dishub", "Alan 52", "Aldi bedali",
+  "Almas", "Amelia", "Andik psil", "Mas antok GPI",
+  "Anzani", "Aprilia fernanda", "Arfi", "Arjun 502",
+  "Aufah", "Augie", "Aurelia", "Ayik",
+  "Bagas batu", "Agung bakso tok", "Bang agustian", "Bang dedi",
+  "Bang fuad", "Bang herman", "Bang joe", "Bu irani",
+  "Cheren", "Cece", "Coco 45", "Devi",
+  "Devita", "Diana", "Dika", "Eva",
+  "Evelin", "Fajar abiyoga", "Fajar", "Fajil",
+  "Fandi", "Farah", "Feren", "Galang",
+  "Habibi", "Icha", "Ido", "Zahwa iga",
+  "Inge", "Iptu dian", "Jeny", "Kaji yusuf lmj",
+  "Bang katon", "Kinan", "Maherul", "Mama alen",
+  "Maulitha", "Nila", "Anjani", "Osa",
+  "Pak nuril", "Pandu", "Pram 45", "Rara",
+  "Rezaldy", "Ricky 527", "Ridho psil", "Sabna",
+  "Miko", "Satrio", "Shasongko", "Sindy",
+  "Sonya", "Tista 44", "Tusi", "Vredo",
+  "Tedy", "Yiyin", "Mas yogi madura", "Yuhal",
+  "Yurike", "Yusron", "Reri 44", "PRATAMA GUARD",
+  "ANGKATAN ADHIGANA", "ANGKATAN MAHAMERU", "ANGKATAN GARUDA 37", "ANGKATAN 66",
+  "ANGKATAN SATRIA DARMA", "ANGKATAN ARJUNA", "ANGKATAN EKA WIRA", "ANGKATAN DHAMAM CHARA",
+  "ANGKATAN BIMANTARA", "ANGKATAN PANJI PRATAMA", "ANGKATAN GARUDA", "ANGKATAN CANDRA WIBAWA",
+  "ANGKATAN SATYA MANDALA", "ANGKATAN GANESHA", "ANGKATAN SATYATAMA", "ANGKATAN SATRIA PRAKASA",
+  "ANGKATAN WICAKSANA", "ANGKATAN INDRAYANA", "ANGKATAN ARYANDRA", "ANGKATAN WIRA DHARMA",
+  "ANGKATAN PANCA DHARMA", "ANGKATAN PETARUNG", "ANGKATAN GAJAH MADA", "ANGKATAN DWI DARMA",
+  "ANGKATAN BINA DHARMA", "ANGKATAN HARIMURTI", "ANGKATAN MAHAVIRA", "ANGKATAN BIRAWA ANORAGA"
+];
+
 const DEFAULT_INVITATION_ID = 'e2000000-0000-0000-0000-000000000002';
+const AUDI_OVYOLA_INVITATION_ID = 'e7000000-0000-0000-0000-000000000007';
+const AUDI_SEED_FLAG_KEY = 'wd_audi_guests_seeded_v1';
+
+const buildAudiSeedGuests = (): Guest[] =>
+  INITIAL_AUDI_OVYOLA_GUESTS.map((name, idx) => ({
+    id: `seed-audi-${idx + 1}`,
+    invitation_id: AUDI_OVYOLA_INVITATION_ID,
+    name,
+    guest_code: `GUEST-${String(idx + 1).padStart(3, '0')}`,
+    status: 'active',
+    created_at: new Date(Date.now() - (INITIAL_AUDI_OVYOLA_GUESTS.length - idx) * 60000).toISOString()
+  }));
 
 const getLocalGuests = (): Guest[] => {
   try {
     const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
     if (raw) {
       const parsed: Guest[] = JSON.parse(raw);
-      // Auto-sync missing guest seeds
-      const existingNameSet = new Set(parsed.map(g => (g.name || '').trim().toLowerCase()));
-      const missingSeeds: Guest[] = [];
+      let updated = false;
+      let merged = [...parsed];
+
+      // Auto-sync missing guest seeds for Agni & Putri (scoped per invitation_id)
+      const existingAgniNameSet = new Set(
+        merged
+          .filter(g => g.invitation_id === DEFAULT_INVITATION_ID)
+          .map(g => (g.name || '').trim().toLowerCase())
+      );
+      const missingAgniSeeds: Guest[] = [];
 
       INITIAL_AGNI_GUESTS.forEach((name, idx) => {
-        if (!existingNameSet.has(name.trim().toLowerCase())) {
-          existingNameSet.add(name.trim().toLowerCase());
-          missingSeeds.push({
-            id: `seed-guest-${parsed.length + missingSeeds.length + 1}`,
+        if (!existingAgniNameSet.has(name.trim().toLowerCase())) {
+          existingAgniNameSet.add(name.trim().toLowerCase());
+          missingAgniSeeds.push({
+            id: `seed-guest-${merged.length + missingAgniSeeds.length + 1}`,
             invitation_id: DEFAULT_INVITATION_ID,
             name,
-            guest_code: `GUEST-${String(parsed.length + missingSeeds.length + 1).padStart(3, '0')}`,
+            guest_code: `GUEST-${String(idx + 1).padStart(3, '0')}`,
             status: 'active',
             created_at: new Date(Date.now() - (INITIAL_AGNI_GUESTS.length - idx) * 1000).toISOString()
           });
         }
       });
 
-      if (missingSeeds.length > 0) {
-        const merged = [...parsed, ...missingSeeds];
-        saveLocalGuests(merged);
-        return merged;
+      if (missingAgniSeeds.length > 0) {
+        merged = [...merged, ...missingAgniSeeds];
+        updated = true;
       }
 
-      return parsed;
+      // Seed Audi & Ovyola's 212 guests once per client browser
+      const hasAudiFlag = localStorage.getItem(AUDI_SEED_FLAG_KEY) === String(INITIAL_AUDI_OVYOLA_GUESTS.length);
+      const hasAudiGuests = merged.some(g => g.invitation_id === AUDI_OVYOLA_INVITATION_ID);
+      if (!hasAudiFlag && !hasAudiGuests) {
+        merged = [...merged, ...buildAudiSeedGuests()];
+        localStorage.setItem(AUDI_SEED_FLAG_KEY, String(INITIAL_AUDI_OVYOLA_GUESTS.length));
+        updated = true;
+      }
+
+      if (updated) {
+        saveLocalGuests(merged);
+      }
+
+      return merged;
     }
   } catch (err) {
     console.warn('Gagal membaca data tamu dari localStorage:', err);
   }
 
   // Generate initial seeds if empty
-  const initialData: Guest[] = INITIAL_AGNI_GUESTS.map((name, idx) => ({
+  const agniInitial: Guest[] = INITIAL_AGNI_GUESTS.map((name, idx) => ({
     id: `seed-guest-${idx + 1}`,
     invitation_id: DEFAULT_INVITATION_ID,
     name,
@@ -118,9 +206,11 @@ const getLocalGuests = (): Guest[] => {
     status: 'active',
     created_at: new Date(Date.now() - (INITIAL_AGNI_GUESTS.length - idx) * 60000).toISOString()
   }));
+  const initialData: Guest[] = [...agniInitial, ...buildAudiSeedGuests()];
 
   try {
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(initialData));
+    localStorage.setItem(AUDI_SEED_FLAG_KEY, String(INITIAL_AUDI_OVYOLA_GUESTS.length));
   } catch {
     // Ignore storage quota
   }
@@ -157,13 +247,17 @@ export const guestService = {
         // Supabase adalah sumber data utama (source of truth).
         const dbNameSet = new Set(data.map((item: any) => (item.name || '').trim().toLowerCase()));
         
-        // Pertahankan hanya tamu manual lokal yang belum tersimpan di database (abaikan seed-guest bawaan)
+        // Pertahankan hanya tamu manual lokal yang belum tersimpan di database (abaikan seed bawaan)
         const offlineAdded = filteredLocal.filter(loc => 
-          loc.id && !loc.id.startsWith('seed-guest-') && !dbNameSet.has((loc.name || '').trim().toLowerCase())
+          loc.id &&
+          !loc.id.startsWith('seed-guest-') &&
+          !loc.id.startsWith('seed-audi-') &&
+          !dbNameSet.has((loc.name || '').trim().toLowerCase())
         );
 
         const finalGuests = [...data, ...offlineAdded] as Guest[];
-        saveLocalGuests(finalGuests);
+        const otherInvLocal = invitationId ? local.filter(g => g.invitation_id !== invitationId) : [];
+        saveLocalGuests([...finalGuests, ...otherInvLocal]);
         return finalGuests;
       }
     } catch (err) {
