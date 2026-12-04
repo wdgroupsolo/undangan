@@ -30,6 +30,10 @@
         {
           "key": "Access-Control-Allow-Origin",
           "value": "https://rsvp.wdgroupcompany.biz.id"
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent"
         }
       ]
     },
@@ -67,7 +71,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*([wW]hats[Aa]pp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot).*"
+          "value": ".*([wW]hats[Aa]pp|facebookexternalhit|meta-externalagent|meta-externalfetcher|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Applebot|Pinterest).*"
         }
       ],
       "destination": "/api/og-invitation?slug=:slug*"
@@ -78,7 +82,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*([wW]hats[Aa]pp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot).*"
+          "value": ".*([wW]hats[Aa]pp|facebookexternalhit|meta-externalagent|meta-externalfetcher|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|Applebot|Pinterest).*"
         }
       ],
       "destination": "/api/og-invitation?slug=:slug"

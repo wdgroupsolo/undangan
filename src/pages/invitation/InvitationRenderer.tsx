@@ -316,9 +316,9 @@ export const InvitationRenderer: React.FC = () => {
     setMetaTag('property', 'og:title', pageTitle);
     setMetaTag('name', 'twitter:title', pageTitle);
     const domain = typeof window !== 'undefined' ? window.location.origin : 'https://rsvp.wdgroupcompany.biz.id';
-    let previewImg = `${domain}/og-audi-ovyola.jpg`;
+    let previewImg = `${domain}/og-audi-ovyola.jpg?v=2`;
     if (isAudiOvyolaSlug) {
-      previewImg = `${domain}/og-audi-ovyola.jpg`;
+      previewImg = `${domain}/og-audi-ovyola.jpg?v=2`;
     } else if (isYogaFatmaSlug) {
       previewImg = `${domain}/themes/nirwana-sarangan/nirwana-theme-preview.png`;
     } else if (isHafizSlug) {

@@ -11,7 +11,7 @@ export default function handler(req, res) {
     bride: 'Ovyola',
     date: 'Sabtu, 9 Januari 2027',
     venue: 'Gedung Sus PG Rejosari',
-    image: `${domain}/og-audi-ovyola.jpg`,
+    image: `${domain}/og-audi-ovyola.jpg?v=2`,
     path: '/invitation/audi-ovyola',
   };
 
@@ -22,7 +22,7 @@ export default function handler(req, res) {
       bride: 'Ovyola',
       date: 'Sabtu, 9 Januari 2027',
       venue: 'Gedung Sus PG Rejosari',
-      image: `${domain}/og-audi-ovyola.jpg`,
+      image: `${domain}/og-audi-ovyola.jpg?v=2`,
       path: '/invitation/audi-ovyola',
     };
   } else if (rawSlug.includes('yoga') || rawSlug.includes('fatma') || rawSlug.includes('nirwana')) {
@@ -62,7 +62,7 @@ export default function handler(req, res) {
       bride: 'Ratna',
       date: 'Minggu, 15 November 2026',
       venue: 'Pendopo Agung',
-      image: `${domain}/og-audi-ovyola.jpg`,
+      image: `${domain}/og-audi-ovyola.jpg?v=2`,
       path: '/invitation/bima-ratna',
     };
   } else if (rawSlug.includes('steven') || rawSlug.includes('bunga')) {
@@ -72,7 +72,7 @@ export default function handler(req, res) {
       bride: 'Bunga',
       date: 'Sabtu, 28 November 2026',
       venue: 'Grand Ballroom',
-      image: `${domain}/og-audi-ovyola.jpg`,
+      image: `${domain}/og-audi-ovyola.jpg?v=2`,
       path: '/invitation/steven-bunga',
     };
   }
@@ -96,7 +96,7 @@ export default function handler(req, res) {
   const safeDesc = escapeHtml(description);
   const safeImg = escapeHtml(couple.image);
   const safeUrl = escapeHtml(targetUrl);
-  const imgType = safeImg.endsWith('.png') ? 'image/png' : 'image/jpeg';
+  const imgType = safeImg.split('?')[0].endsWith('.png') ? 'image/png' : 'image/jpeg';
 
   const html = `<!doctype html>
 <html lang="id" prefix="og: http://ogp.me/ns#">
@@ -132,8 +132,6 @@ export default function handler(req, res) {
   <meta itemprop="name" content="${safeTitle}">
   <meta itemprop="description" content="${safeDesc}">
   <meta itemprop="image" content="${safeImg}">
-
-  <meta http-equiv="refresh" content="0;url=${safeUrl}">
 </head>
 <body style="margin:0;padding:40px;background:#0d0905;color:#e6ca85;font-family:system-ui,-apple-system,sans-serif;text-align:center;">
   <div style="max-width:480px;margin:0 auto;border:1px solid rgba(212,175,55,0.3);border-radius:16px;padding:32px 24px;background:rgba(20,14,8,0.85);backdrop-filter:blur(8px);">
@@ -141,14 +139,12 @@ export default function handler(req, res) {
     <p style="font-size:14px;line-height:1.6;color:#e5e7eb;margin-bottom:24px;">${safeDesc}</p>
     <a href="${safeUrl}" style="display:inline-block;padding:12px 28px;background:linear-gradient(135deg,#d4af37,#aa7c11);color:#0a0704;font-weight:bold;text-decoration:none;border-radius:9999px;font-size:14px;box-shadow:0 4px 14px rgba(212,175,55,0.4);">Buka Undangan</a>
   </div>
-  <script>
-    window.location.replace("${safeUrl}");
-  </script>
 </body>
 </html>`;
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400');
+  res.setHeader('Vary', 'User-Agent');
+  res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
   res.status(200).send(html);
 }
 
